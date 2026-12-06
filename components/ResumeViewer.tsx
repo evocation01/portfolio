@@ -4,7 +4,7 @@ import { Button } from "./ui/button";
 import { Download, Eye } from "lucide-react";
 
 export function ResumeViewer() {
-    const pdfUrl = "/assets/041225_CV.pdf";
+    const pdfUrl = "/assets/CV_29112026.pdf";
 
     return (
         <div className="flex items-center gap-4">

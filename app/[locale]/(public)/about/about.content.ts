@@ -1,4 +1,3 @@
-
 import { t, type Dictionary } from "intlayer";
 
 const aboutContent = {
@@ -25,12 +24,12 @@ const aboutContent = {
             tr: "Hakkımda",
         }),
         jobTitle: t({
-            en: "Full-Stack Developer | AI Engineer",
-            tr: "Full-Stack Geliştirici | Yapay Zeka Mühendisi",
+            en: "Full-Stack Software Engineer | AI Engineer",
+            tr: "Full-Stack Yazılım Mühendisi | Yapay Zeka Mühendisi",
         }),
         profile: t({
-            en: "Software Developer with a focus on Full Stack (Next.js/Node.js) and Data Science (Python). Experience building SaaS platforms from scratch, architecting ETL pipelines on Google Cloud, and deploying CI/CD workflows.",
-            tr: "Full Stack (Next.js/Node.js) ve Veri Bilimi (Python) odaklı Yazılım Geliştirici. Sıfırdan SaaS platformları oluşturma, Google Cloud'da ETL işlem hatları mimarisi ve CI/CD iş akışları dağıtma deneyimi.",
+            en: "Full-Stack Software Engineer with production experience architecting B2B SaaS platforms, automated GCP CI/CD pipelines (>99.9% uptime SLA), and enterprise ERP data workflows. Combines type-safe Next.js/TypeScript delivery and LLM API integration with applied machine learning and optimization systems in PyTorch, Polars, and SAP S/4HANA.",
+            tr: "B2B SaaS platformleri mimaristik olarak mimarleştirme, otomatik GCP CI/CD pipeline'ları (>99.9% uptime SLA) ve kurumsal ERP veri iş akışları deneyimi olan Full-Stack Yazılım Mühendisi. Type-safe Next.js/TypeScript teslimatı ve LLM API entegrasyonu ile PyTorch, Polars ve SAP S/4HANA'da uygulama makine öğrenimi ve optimizasyon sistemi birleştirir.",
         }),
         skillsTitle: t({
             en: "Skills",
@@ -64,31 +63,33 @@ const aboutContent = {
             "Python",
             "JavaScript",
             "TypeScript",
-            "R",
-            "Java",
             "SQL",
             "React",
-            "Next.js",
+            "Next.js (App Router)",
             "HTML5",
             "Tailwind CSS",
             "Node.js",
-            "Express",
+            "TanStack Query",
+            "Zustand",
             "FastAPI",
             "PostgreSQL (Neon)",
             "Drizzle ORM",
             "PyTorch",
-            "TensorFlow",
-            "Keras",
-            "Pandas",
-            "NumPy",
+            "LightGBM",
             "Scikit-learn",
-            "Microsoft Excel",
+            "Pandas",
+            "Polars",
+            "NumPy",
+            "Google Cloud (GCP)",
+            "Docker",
+            "SAP S/4HANA",
+            "Odoo ERP",
             "Power BI",
-            "Google Looker Studio",
+            "Microsoft Excel",
         ],
         experience: [
             {
-                company: t({ en: "Koru Impact", tr: "Koru Impact" }),
+                company: t({ en: "KORU IMPACT", tr: "Koru Impact" }),
                 role: t({
                     en: "Founding Software Engineer",
                     tr: "Kurucu Yazılım Mühendisi",
@@ -103,7 +104,7 @@ const aboutContent = {
                 }),
             },
             {
-                company: t({ en: "Koru Impact", tr: "Koru Impact" }),
+                company: t({ en: "KORU IMPACT", tr: "Koru Impact" }),
                 role: t({
                     en: "Software Engineer Intern",
                     tr: "Yazılım Mühendisi Stajyeri",
@@ -118,15 +119,30 @@ const aboutContent = {
                 }),
             },
             {
+                company: t({ en: "IC İÇTAŞ / IC HOLDING", tr: "IC İçtaş / IC Holding" }),
+                role: t({
+                    en: "Industrial Engineering Intern",
+                    tr: "Muhendislik Stajyeri",
+                }),
+                period: t({
+                    en: "Aug 2026 – Sept 2026",
+                    tr: "Ağu 2026 – Eyl 2026",
+                }),
+                description: t({
+                    en: "Analyzed inventory and dwell-time data across 1,250 inactive SKUs in SAP S/4HANA and Excel, uncovering $2.82M in immobilized working capital and isolating 78.37% concentration via Pareto analysis. Structured data-hygiene validation rules across relational ERP master tables and supported Power BI DAX reporting pipelines for cross-project capital optimization.",
+                    tr: "SAP S/4HANA ve Excel üzerindeki 1.250 pasif SKU'nun envanter ve dwell-time verilerini analiz ederek $2.82M kıt çalışing maliyetleri keşfettilen ve Pareto analiziyle %78.37 konsantrasyonu izole ettim. İlişkisel ERP master tabloları için veri hijyeni doğrulama kuralları yap ve projeler arası sermaye optimizasyonu için Power BI DAX raporlama pipeline'ını destekledim.",
+                }),
+            },
+            {
                 company: t({ en: "Gini Talent", tr: "Gini Talent" }),
                 role: t({
-                    en: "Data Entry / Search Quality Improvement Specialist (Freelance)",
-                    tr: "Veri Girişi / Arama Kalitesi İyileştirme Uzmanı (Serbest)",
+                    en: "Machine Learning Search Evaluation Specialist (Contract)",
+                    tr: "Makine Öğrenmesi Arama Değerlendirme Uzmanı (Ucretsiz)",
                 }),
                 period: t({ en: "2024 – 2025", tr: "2024 – 2025" }),
                 description: t({
-                    en: "Optimized search quality for global search engines by analyzing text data and improving content ranking algorithms.",
-                    tr: "Metin verilerini analiz ederek ve içerik sıralama algoritmalarını iyileştirerek küresel arama motorları için arama kalitesini optimize ettim.",
+                    en: "Audited ranking outputs and relevance benchmarks of proprietary machine learning search models across thousands of complex natural language queries, improving training data validation accuracy.",
+                    tr: "Binlerce karma doğal dil sorgusunun proprietà ML arama modellerinin ranking outputs ve relevance benchmarks'ını denetlemek, eğitim veri doğruluğunu iyileştirmek.",
                 }),
             },
         ],
