@@ -1,0 +1,412 @@
+"id","slug","title_en","description_en","body_en","title_tr","description_tr","body_tr","github_url","live_url","created_at","thumbnail_url","show_on_homepage"
+"7","ai-powered-pdf-translation-tool-ocr","AI-Powered PDF Translation Tool with OCR","A robust Python automation tool that translates PDF documents using Hugging Face's MarianMT and Tesseract OCR, recreating files with preserved layouts and side-by-side text comparison.","## Overview
+This project is an automated tool designed to translate PDF documents while preserving their content structure. It utilizes advanced Natural Language Processing (NLP) to translate text—specifically targeting English-to-Turkish workflows using the MarianMT model—and employs Optical Character Recognition (OCR) as a fallback to extract text from images embedded within the PDFs.
+
+## Key Features
+* **Intelligent Text Extraction:** Utilizes `PyMuPDF` for standard text and `Tesseract OCR` for extracting text from images within the PDF.
+* **Neural Machine Translation:** Powered by the `Helsinki-NLP/opus-mt-tc-big-en-tr` MarianMT model via Hugging Face Transformers for high-quality translations.
+* **PDF Reconstruction:** Recreates the PDF document featuring both the original and translated text side-by-side for easy comparison.
+* **Smart Caching:** Includes logic to detect and skip files that have already been translated to optimize processing time.
+* **Hardware Acceleration:** Automatically detects CUDA-enabled GPUs to accelerate the inference process with PyTorch.
+
+## Tech Stack
+* **Language:** Python
+* **ML & NLP:** PyTorch, Transformers (Hugging Face)
+* **PDF & Image Processing:** PyMuPDF (fitz), FPDF, Pillow, Pytesseract
+* **System:** Tesseract OCR engine
+
+## Development Notes
+This tool was originally developed to assist with translating academic course materials. To demonstrate functionality publicly without copyright infringement, the repository includes a script to generate random sample PDFs and utilizes public domain documents (e.g., ""The Declaration of Independence"") for testing.
+
+*Performance Note:* While GPU-based multiprocessing was explored, the tool is currently optimized for stability with a linear processing speed of approximately 15 seconds per file.","OCR Destekli AI PDF Çeviri Aracı ","Hugging Face MarianMT ve Tesseract OCR kullanarak PDF belgelerini çeviren, mizanpajı koruyarak orijinal ve çevrilmiş metni yan yana sunan Python tabanlı otomasyon aracı.","## Genel Bakış
+Bu proje, içerik yapısını koruyarak PDF belgelerini çevirmek için tasarlanmış otomatik bir araçtır. Metin çevirisi için gelişmiş Doğal Dil İşleme (NLP) tekniklerini kullanır (özellikle MarianMT modeli ile İngilizce-Türkçe iş akışları için) ve PDF içindeki gömülü görsellerden metin çıkarmak için Optik Karakter Tanıma (OCR) teknolojisinden yararlanır.
+
+## Temel Özellikler
+* **Akıllı Metin Çıkarma:** Standart metinler için `PyMuPDF`, görsel içindeki metinler için ise `Tesseract OCR` kullanır.
+* **Nöral Makine Çevirisi:** Yüksek kaliteli çeviriler için Hugging Face Transformers üzerinden `Helsinki-NLP/opus-mt-tc-big-en-tr` MarianMT modelinden güç alır.
+* **PDF Yeniden Oluşturma:** Kolay karşılaştırma yapılabilmesi için hem orijinal hem de çevrilmiş metni yan yana içeren yeni bir PDF belgesi oluşturur.
+* **Akıllı Önbellekleme:** İşlem süresini optimize etmek için daha önce çevrilmiş dosyaları algılar ve atlar.
+* **Donanım Hızlandırma:** PyTorch ile çıkarım (inference) sürecini hızlandırmak için CUDA destekli GPU'ları otomatik olarak algılar.
+
+## Teknoloji Yığını
+* **Dil:** Python
+* **ML & NLP:** PyTorch, Transformers (Hugging Face)
+* **PDF & Görüntü İşleme:** PyMuPDF (fitz), FPDF, Pillow, Pytesseract
+* **Sistem:** Tesseract OCR motoru
+
+## Geliştirme Notları
+Bu araç başlangıçta akademik ders materyallerinin çevrisine yardımcı olmak amacıyla geliştirilmiştir. Telif hakkı ihlali olmadan işlevselliği halka açık olarak sergileyebilmek için, depo içerisinde rastgele örnek PDF'ler oluşturan bir script ve test amaçlı kamu malı belgeler (örn. ""Bağımsızlık Bildirgesi"") bulunmaktadır.
+
+*Performans Notu:* GPU tabanlı çoklu işlem (multiprocessing) yöntemleri araştırılmış olsa da, araç şu anda dosya başına yaklaşık 15 saniyelik işlem hızıyla kararlılık (stability) için optimize edilmiştir.","https://github.com/evocation01/pdf-translation-pipeline",,"2025-12-04 22:05:35.456456","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/translation-pipeline-HoeyKCMzdVTNX5QIs36soecJ7Z7BDb.jpg","true"
+"8","lidar-based-steering-angle-prediction-pytorch","LiDAR-Based Steering Angle Prediction","A deep learning project utilizing PyTorch to predict autonomous vehicle steering angles by processing raw LiDAR sensor data from the MIT-Intel dataset.","## Overview
+This project focuses on a fundamental task in autonomous navigation: predicting vehicle control commands based on environmental perception. By utilizing the MIT-Intel dataset, which contains synchronized odometry and laser scan information from a mobile robot, I built a deep neural network capable of predicting the steering angle solely from raw 2D LiDAR scans.
+
+## Technical Highlights
+* **Sensor Data Synchronization:** Developed a custom parser to handle the raw `intel.log` file, successfully aligning asynchronous time-series data streams (Odometry and LiDAR) to match sensor inputs with correct steering labels.
+* **Data Preprocessing:** Implemented a pipeline to normalize distances to a [0, 1] range and downsample LiDAR scans from 180 to 90 points, creating a computationally efficient input vector.
+* **Deep Learning Architecture:** Designed a `RegularizedLiDARNet` using PyTorch. The architecture features multiple linear layers with ReLU activation and Dropouts to prevent overfitting on the noisy sensor data.
+* **Hyperparameter Optimization:** Conducted a systematic grid search to determine the optimal learning rate, batch size, and dropout probability, achieving a final test loss of **2.9374**.
+* **Interoperability:** The trained model was exported to ONNX format, ensuring cross-platform compatibility and optimized inference capabilities.
+
+## Tech Stack
+* **Core:** Python, NumPy
+* **ML Framework:** PyTorch (Training), ONNX (Inference/Export)
+* **Data Science:** Scikit-learn, Matplotlib
+* **Dataset:** MIT-Intel Mobile Robot dataset","LiDAR Tabanlı Direksiyon Açısı Tahmini","MIT-Intel veri setindeki ham LiDAR sensör verilerini işleyerek otonom araç direksiyon açılarını tahmin eden, PyTorch tabanlı bir derin öğrenme projesi.","## Genel Bakış
+Bu proje, otonom navigasyonun temel taşlarından biri olan ""çevresel algıya dayalı araç kontrolü"" üzerine odaklanmaktadır. Mobil bir robottan alınan senkronize odometri ve lazer tarama bilgilerini içeren MIT-Intel veri setini kullanarak, sadece ham 2D LiDAR taramalarına bakarak direksiyon açısını tahmin edebilen bir derin sinir ağı geliştirdim.
+
+## Teknik Öne Çıkanlar
+* **Sensör Verisi Senkronizasyonu:** Ham `intel.log` dosyasını işlemek için özel bir ayrıştırıcı (parser) geliştirdim. Bu sistem, asenkron zaman serisi veri akışlarını (Odometri ve LiDAR) hizalayarak sensör girdilerinin doğru direksiyon etiketleriyle eşleşmesini sağlar.
+* **Veri Ön İşleme:** LiDAR taramalarını [0, 1] aralığına normalize eden ve nokta sayısını 180'den 90'a düşüren (downsampling) bir işlem hattı kurarak hesaplama açısından verimli bir girdi vektörü oluşturdum.
+* **Derin Öğrenme Mimarisi:** PyTorch kullanarak `RegularizedLiDARNet` modelini tasarladım. Mimari, gürültülü sensör verilerinde aşırı öğrenmeyi (overfitting) önlemek için ReLU aktivasyonları ve Dropout katmanları içeren çoklu lineer katmanlardan oluşur.
+* **Hiperparametre Optimizasyonu:** En uygun öğrenme oranı (learning rate), toplu işlem boyutu (batch size) ve dropout oranını belirlemek için sistematik bir ızgara araması (grid search) yürüterek **2.9374**'lük bir nihai test kaybı (test loss) elde ettim.
+* **Birlikte Çalışabilirlik:** Eğitilen model, platformlar arası uyumluluk ve optimize edilmiş çıkarım (inference) yetenekleri için ONNX formatında dışa aktarıldı.
+
+## Teknoloji Yığını
+* **Çekirdek:** Python, NumPy
+* **ML Çatısı:** PyTorch (Eğitim), ONNX (Çıkarım/Export)
+* **Veri Bilimi:** Scikit-learn, Matplotlib
+* **Veri Seti:** MIT-Intel Mobil Robot veri seti","https://github.com/evocation01/lidar-steering-angle-prediction/","","2025-12-04 22:37:24.511271","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/lidar-pipeline-N1URzLz5TkTX2flb6HMrgEn1DsLxQJ.jpg","true"
+"9","koru-impact-foundational-tech-assessment","Koru Impact Example Website","A production-ready, multi-page static website built as a technical assessment for Koru Impact, to meet Google for Startups verification standards, featuring a fully responsive design and AI-generated brand content.","## Overview
+This project serves as the ""digital front door"" for Koru Impact, architected specifically to fulfill the technical assessment requirements for the Foundational Technologist role. The primary objective was to build a professional, verifiable web presence that meets the strict standards of programs like the Google for Startups Cloud Program.
+
+## Key Features
+* **Compliance & Verification:** Designed to tick every box for corporate verification, including clear value propositions, trust signals, and professional contact channels.
+* **Responsive Design:** Utilizes **Tailwind CSS** to ensure a seamless, pixel-perfect experience across all device sizes, strictly adhering to the ""Sage-Caregiver-Hero"" brand aesthetic.
+* **AI-Driven Content Strategy:** All copy was generated via Large Language Models (LLMs) prompted with specific brand archetypes, ensuring a consistent and persuasive tone throughout the Home, About, Services, and Contact pages.
+* **Performance:** A lightweight static architecture ensures rapid load times and high availability.
+
+## Tech Stack
+* **Core:** HTML5, Semantic Web
+* **Styling:** Tailwind CSS (v3 via Play CDN), Google Fonts (Lato & Libre Baskerville)
+* **Deployment:** Netlify with Continuous Deployment (CI/CD) pipelines connected to GitHub.
+
+## Deployment
+The site is live and deployed via a continuous integration pipeline. Changes pushed to the `main` branch on GitHub automatically trigger a build and deployment process on Netlify, ensuring the production site is always synchronized with the codebase.","Koru Impact Örnek Web Sitesi ","Google for Startups doğrulama standartlarını karşılamak üzere teknik bir değerlendirme projesi olarak geliştirilen, responsive tasarıma ve AI destekli marka içeriğine sahip, yayına hazır çok sayfalı statik web sitesi.","## Genel Bakış
+Bu proje, Koru Impact için şirketin ""dijital ön kapısı"" olarak hizmet vermek üzere tasarlanmıştır. Foundational Technologist rolü için bir teknik değerlendirme projesi olarak geliştirilen site, Google for Startups Cloud Programı gibi programların katı doğrulama standartlarını karşılayacak şekilde mimarilendirilmiştir.
+
+## Temel Özellikler
+* **Uyumluluk ve Doğrulama:** Net değer önerileri, güven sinyalleri ve profesyonel iletişim kanalları dahil olmak üzere kurumsal doğrulama için gereken tüm kriterleri karşılar.
+* **Duyarlı (Responsive) Tasarım:** **Tailwind CSS** kullanılarak, ""Sage-Caregiver-Hero"" marka estetiğine sadık kalınmış ve tüm cihazlarda kusursuz görünen bir deneyim sunulmuştur.
+* **AI Destekli İçerik Stratejisi:** Site içeriğinin tamamı, belirli marka arketipleriyle yönlendirilen Büyük Dil Modelleri (LLM) kullanılarak oluşturulmuş, böylece ikna edici ve tutarlı bir marka dili sağlanmıştır.
+* **Performans:** Hafif statik mimari sayesinde hızlı yükleme süreleri ve yüksek erişilebilirlik sunar.
+
+## Teknoloji Yığını
+* **Çekirdek:** HTML5, Semantik Web
+* **Stil:** Tailwind CSS (v3 Play CDN), Google Fonts (Lato & Libre Baskerville)
+* **Dağıtım:** GitHub'a bağlı Sürekli Dağıtım (CI/CD) boru hatları ile Netlify.
+
+## Dağıtım (Deployment)
+Site canlıdadır ve bir sürekli entegrasyon hattı üzerinden yayınlanmaktadır. GitHub üzerindeki `main` dalına (branch) gönderilen değişiklikler, Netlify üzerinde otomatik olarak bir derleme ve dağıtım sürecini tetikleyerek canlı sitenin her zaman kod tabanıyla senkronize kalmasını sağlar.","https://github.com/evocation01/koru-impact-assessment","https://koru-impact-website.netlify.app/","2025-12-04 22:50:34.902939","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/koru-foundational-tech-assessment-uzdy6WZMAFUcQVUsSp2KlbQAMdirMi.jpg","false"
+"10","official-koru-impact-platform-frontend","Official Koru Impact Platform (Frontend)","A massive, 40+ page enterprise web platform built with Next.js and TypeScript. I led the frontend component architecture and CI/CD pipeline setup for this multilingual, AI-integrated solution.","## Overview
+This project represents the official ""digital front door"" for Koru Impact. It is a robust, scalable, and multilingual platform designed to serve corporate clients and verifying bodies (such as Google for Startups). As part of the core development team, I focused on architecting the frontend using the latest Next.js 15 features and establishing a reliable CI/CD pipeline.
+
+## My Contributions
+* **Frontend Architecture:** Developed reusable, accessible UI components using `shadcn/ui` and `Tailwind CSS`, ensuring design consistency across over 40 distinct pages.
+* **CI/CD Implementation:** Configured the continuous integration and deployment pipelines to ensure smooth delivery from development to production.
+* **State Management Strategy:** Implemented a dual-state architecture separating Server State (`TanStack Query`) for API data caching and Client State (`Zustand`) for UI interactions.
+* **Testing:** Wrote unit and integration tests using `Vitest` to maintain code reliability.
+
+## Key Technical Features
+* **Framework:** Built on **Next.js 15 (App Router)** with Turbopack for high-performance development and rendering.
+* **Internationalization (i18n):** Deep integration with `next-intlayer` for seamless English/Turkish localization, including middleware-based locale detection.
+* **AI Integration:** Incorporated **Google Generative AI** (Gemini) to power smart features like a chatbot and intelligent text editing.
+* **Rich Interactions:** Features a custom rich text editor (`Tiptap`), data visualization (`Recharts`), and complex interactive drawers (`Vaul`).
+* **Strict Typing:** Developed entirely in **TypeScript** to ensure type safety across the extensive codebase.
+
+## Tech Stack
+* **Core:** Next.js 15, TypeScript, React
+* **Styling:** Tailwind CSS, shadcn/ui
+* **State:** TanStack Query, Zustand
+* **Tools:** Vitest, pnpm, Intlayer","Koru Impact Resmi Websitesi (Frontend)","Next.js ve TypeScript ile geliştirilen, 40'tan fazla sayfaya sahip kurumsal web platformu. Bu çok dilli ve AI entegrasyonlu projede frontend bileşen mimarisini ve CI/CD hattını yönettim.","## Genel Bakış
+Bu proje, Koru Impact'in ""dijital dış kapısı"" olarak hizmet veren resmi platformudur. Kurumsal müşterilere ve doğrulama kuruluşlarına (Google for Startups gibi) hizmet etmek üzere tasarlanmış, sağlam, ölçeklenebilir ve çok dilli bir yapıdır. Çekirdek geliştirme ekibinin bir parçası olarak, en son Next.js 15 özelliklerini kullanarak frontend mimarisini kurgulamaya ve güvenilir bir CI/CD hattı kurmaya odaklandım.
+
+## Katkılarım
+* **Frontend Mimarisi:** `shadcn/ui` ve `Tailwind CSS` kullanarak, 40'tan fazla farklı sayfada tasarım tutarlılığını sağlayan, yeniden kullanılabilir ve erişilebilir UI bileşenleri geliştirdim.
+* **CI/CD Kurulumu:** Geliştirme aşamasından canlı ortama (production) sorunsuz teslimat sağlamak için sürekli entegrasyon ve dağıtım boru hatlarını yapılandırdım.
+* **Durum Yönetimi (State Management):** API verilerini önbelleğe almak için Sunucu Durumu (`TanStack Query`) ve UI etkileşimleri için İstemci Durumu (`Zustand`) kullanan ikili bir mimari uyguladım.
+* **Test:** Kod güvenilirliğini korumak için `Vitest` kullanarak birim (unit) ve entegrasyon testleri yazdım.
+
+## Temel Teknik Özellikler
+* **Çatı (Framework):** Yüksek performanslı geliştirme ve render işlemleri için **Next.js 15 (App Router)** ve Turbopack üzerine inşa edildi.
+* **Uluslararasılaştırma (i18n):** `next-intlayer` entegrasyonu ile İngilizce/Türkçe yerelleştirme ve middleware tabanlı dil algılama sistemi kuruldu.
+* **Yapay Zeka Entegrasyonu:** Akıllı sohbet botu ve akıllı metin düzenleme gibi özellikleri güçlendirmek için **Google Generative AI** (Gemini) entegre edildi.
+* **Zengin Etkileşimler:** Özel zengin metin düzenleyici (`Tiptap`), veri görselleştirme (`Recharts`) ve karmaşık interaktif çekmeceler (`Vaul`) içerir.
+* **Tip Güvenliği:** Geniş kod tabanında tip güvenliğini sağlamak için tamamen **TypeScript** ile geliştirildi.
+
+## Teknoloji Yığını
+* **Çekirdek:** Next.js 15, TypeScript, React
+* **Stil:** Tailwind CSS, shadcn/ui
+* **Durum Yönetimi:** TanStack Query, Zustand
+* **Araçlar:** Vitest, pnpm, Intlayer","https://github.com/Koru-Impact","https://www.koruimpact.org/en","2025-12-04 22:58:38.704043","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/koru-jUNMVqDXGPPtm7RoLQCsXTfqmAxFnr.jpg","true"
+"11","little-lemon-restaurant-reservation-app","Little Lemon Restaurant Reservation App","A responsive web application featuring a robust table reservation system, accessibility compliance, and comprehensive unit testing, built with React and TypeScript.","## Overview
+This project was developed as a Capstone assignment to demonstrate advanced frontend development skills. It is a responsive web application for ""Little Lemon,"" a fictional restaurant, designed to offer a seamless user experience for browsing menus and booking tables. The core focus was on building a functional, accessible, and testable application using modern React patterns.
+
+## Key Features
+* **Robust Reservation System:** Features a dynamic booking form with intuitive client-side validation to ensure accurate data submission.
+* **Advanced State Management:** Utilizes React's `useReducer` to handle complex state logic—specifically for managing available time slots—alongside `useState` for component-level interactions.
+* **Simulated API Integration:** Implements a mock API to dynamically fetch available booking times and process form submissions, mimicking real-world backend interaction.
+* **Accessibility (a11y):** Built with semantic HTML5 and ARIA attributes to ensure the application is inclusive and usable by assistive technologies.
+* **Reliability:** Includes a comprehensive suite of unit tests using `Vitest` and `React Testing Library` to verify business logic and component rendering.
+
+## Tech Stack
+* **Framework:** React + Vite
+* **Language:** TypeScript
+* **Styling:** Tailwind CSS, Shadcn/ui
+* **Routing:** React Router DOM
+* **Testing:** Vitest, React Testing Library","Little Lemon Restoran Rezervasyon Uygulaması","React ve TypeScript ile geliştirilmiş, sağlam bir masa rezervasyon sistemi, erişilebilirlik uyumluluğu ve kapsamlı birim testleri içeren responsive web uygulaması.","## Genel Bakış
+Bu proje, ileri düzey frontend geliştirme becerilerini sergilemek amacıyla bir bitirme projesi (Capstone) olarak geliştirilmiştir. Kurgusal bir restoran olan ""Little Lemon"" için tasarlanan bu responsive web uygulaması, menü inceleme ve masa rezervasyonu işlemleri için kusursuz bir kullanıcı deneyimi sunar. Projenin ana odağı; modern React desenlerini kullanarak işlevsel, erişilebilir ve test edilebilir bir uygulama inşa etmektir.
+
+## Temel Özellikler
+* **Güçlü Rezervasyon Sistemi:** Doğru veri girişini sağlamak için sezgisel istemci tarafı (client-side) doğrulamaya sahip dinamik bir rezervasyon formu içerir.
+* **Gelişmiş Durum Yönetimi (State Management):** Bileşen düzeyindeki etkileşimler için `useState` kullanılırken, müsait zaman dilimlerinin yönetimi gibi karmaşık mantıklar için React'in `useReducer` kancasından yararlanılmıştır.
+* **Simüle Edilmiş API Entegrasyonu:** Gerçek dünya backend etkileşimlerini taklit etmek amacıyla, müsait rezervasyon saatlerini dinamik olarak çeken ve form gönderimlerini işleyen sahte (mock) bir API uygulanmıştır.
+* **Erişilebilirlik (a11y):** Uygulamanın yardımcı teknolojiler tarafından kullanılabilir olmasını sağlamak için semantik HTML5 ve ARIA nitelikleri ile oluşturulmuştur.
+* **Güvenilirlik:** İş mantığını ve bileşenlerin doğru çalışıp çalışmadığını doğrulamak için `Vitest` ve `React Testing Library` kullanılarak hazırlanan kapsamlı birim testleri içerir.
+
+## Teknoloji Yığını
+* **Çatı:** React + Vite
+* **Dil:** TypeScript
+* **Stil:** Tailwind CSS, Shadcn/ui
+* **Yönlendirme:** React Router DOM
+* **Test:** Vitest, React Testing Library","https://github.com/evocation01/capstone-little-lemon","","2025-12-04 23:01:35.02844","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/little-lemon-web-app-thumbnail-gemini-IQwmw3NCgdbBOUhE4CYVEnLcTyU0AK.jpg","false"
+"12","mini-projects-assignments-collection","Mini Projects & Academic Assignments Archive","A diverse collection of personal, university and coursera projects spanning Web Development, Data Science, Operations Research, and Machine Learning.","## Overview
+This repository serves as a central archive for a wide variety of my technical work, ranging from early web development experiments to complex industrial engineering algorithms. It is designed to demonstrate breadth of knowledge across multiple disciplines, organizing diverse assignments and mini-projects into a structured format.
+
+## Domains Covered
+* **Web Development:** Static web projects and UI experiments, including HTML/CSS implementations like a ""Little Lemon"" restaurant site and personal greeting cards.
+* **Data Science & Operations Research:** specialized projects focusing on Industrial Engineering concepts, such as **Production Planning & Control** and **Numerical Methods** implemented via Jupyter Notebooks.
+* **Machine Learning:** A compilation of academic assignments and independent studies categorized by learning paradigm, showcasing practical implementations of ML theory.
+
+## Living Repository
+This project is maintained as a ""living archive."" As I complete new university assignments, explore new technologies, or build small scripts, this repository will be periodically updated to reflect my latest learning milestones.","Mini Projeler ve Akademik Ödevler Arşivi","Web Geliştirme, Veri Bilimi, Yöneylem Araştırması ve Makine Öğrenmesi alanlarını kapsayan kişisel (Coursera vb. kursları da içerir) ve üniversite projelerinin derlenmiş bir koleksiyonu.","## Genel Bakış
+Bu depo, erken dönem web geliştirme denemelerinden karmaşık endüstri mühendisliği algoritmalarına kadar uzanan çeşitli teknik çalışmalarım için merkezi bir arşiv görevi görmektedir. Farklı disiplinlerdeki bilgi birikimini göstermek amacıyla tasarlanmış olup, çeşitli ödevleri ve mini projeleri yapılandırılmış bir formatta sunar.
+
+## Kapsanan Alanlar
+* **Web Geliştirme:** ""Little Lemon"" restoran sitesi ve kişisel tebrik kartları gibi HTML/CSS uygulamalarını içeren statik web projeleri ve arayüz denemeleri.
+* **Veri Bilimi ve Yöneylem Araştırması:** **Üretim Planlama ve Kontrol** ile Jupyter Notebooks üzerinden uygulanan **Sayısal Yöntemler** gibi Endüstri Mühendisliği kavramlarına odaklanan özelleşmiş projeler.
+* **Makine Öğrenmesi:** ML teorisinin pratik uygulamalarını sergileyen, öğrenme paradigmasına göre kategorize edilmiş akademik ödevler ve bağımsız çalışmalar derlemesi.
+
+## Yaşayan Arşiv
+Bu proje ""yaşayan bir arşiv"" olarak sürdürülmektedir. Yeni üniversite ödevlerini tamamladıkça, yeni teknolojileri keşfettikçe veya küçük scriptler yazdıkça, bu depo en son öğrenim aşamalarımı yansıtacak şekilde periyodik olarak güncellenecektir.","https://github.com/evocation01/mini-projects","https://evocation01.github.io/mini-projects/","2025-12-07 19:06:53.863069","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/mini-projects-thumbnail-Qm86UaYu8293TG7q0tpQlGHuQQHKKA.jpg","true"
+"13","nextjs-personal-portfolio","Personal Portfolio","A high-performance, bilingual personal website built with Next.js 16, featuring a secure custom admin panel for content management, dynamic Open Graph image generation, and a type-safe database architecture.","## Overview
+This project represents the very platform you are viewing right now. It is a modern, high-performance personal portfolio designed to showcase projects and thoughts with speed and precision. Built on **Next.js 16 (App Router)**, it features a fully custom Content Management System (CMS), allowing for dynamic updates without code changes.
+
+## Key Features
+* **Bilingual Architecture (i18n):** Native support for English and Turkish via `next-intlayer`, ensuring fully localized content and URL slugs.
+* **Custom Admin Panel:** A secure, password-protected dashboard utilizing `Auth.js` (NextAuth v5) that allows for creating, updating, and deleting projects and blog posts.
+* **Type-Safe Database:** Leverages **Vercel Postgres** with **Drizzle ORM**, providing a robust and type-safe backend for managing data.
+* **Dynamic OG Images:** Automatically generates Open Graph images for social media sharing using `vercel/og`, ensuring every link looks professional when shared.
+* **Modern UI/UX:** Styled with **Tailwind CSS v4** and **shadcn/ui**, featuring automatic dark/light mode switching and fluid animations.
+
+## Tech Stack
+* **Framework:** Next.js 16 (App Router)
+* **Language:** TypeScript
+* **Database & ORM:** Vercel Postgres, Drizzle ORM
+* **Authentication:** Auth.js (NextAuth v5)
+* **Styling:** Tailwind CSS, Radix UI, Framer Motion
+* **Services:** Vercel Blob (Storage), Resend (Email)","Kişisel Portfolyo","Next.js 16 ile oluşturulmuş, içerik yönetimi için güvenli özel yönetici paneli, dinamik Open Graph görsel oluşturma ve tip güvenli veritabanı mimarisine sahip, yüksek performanslı, iki dilli kişisel web sitesi.","## Genel Bakış
+Bu proje, şu anda incelemekte olduğunuz platformun kendisidir. Projeleri ve fikirleri hız ve hassasiyetle sergilemek için tasarlanmış modern, yüksek performanslı bir kişisel portföydür. **Next.js 16 (App Router)** üzerine inşa edilen sistem, kod değişikliği yapmadan dinamik güncellemelere olanak tanıyan tamamen özel bir İçerik Yönetim Sistemi (CMS) içerir.
+
+## Temel Özellikler
+* **İki Dilli Mimari (i18n):** `next-intlayer` aracılığıyla İngilizce ve Türkçe için yerel destek; tamamen yerelleştirilmiş içerik ve URL yapısı sağlar.
+* **Özel Yönetici Paneli:** Projeleri ve blog yazılarını oluşturmak, güncellemek ve silmek için `Auth.js` (NextAuth v5) kullanan güvenli, şifre korumalı bir kontrol paneli.
+* **Tip Güvenli (Type-Safe) Veritabanı:** Veri yönetimi için sağlam bir backend sağlayan **Drizzle ORM** ile **Vercel Postgres** teknolojisinden yararlanır.
+* **Dinamik OG Görselleri:** `vercel/og` kullanarak sosyal medya paylaşımları için otomatik olarak Open Graph görselleri oluşturur.
+* **Modern UI/UX:** **Tailwind CSS v4** ve **shadcn/ui** ile tasarlanmış olup, otomatik karanlık/aydınlık mod geçişi ve akıcı animasyonlar içerir.
+
+## Teknoloji Yığını
+* **Çatı (Framework):** Next.js 16 (App Router)
+* **Dil:** TypeScript
+* **Veritabanı & ORM:** Vercel Postgres, Drizzle ORM
+* **Kimlik Doğrulama:** Auth.js (NextAuth v5)
+* **Stil:** Tailwind CSS, Radix UI, Framer Motion
+* **Servisler:** Vercel Blob (Depolama), Resend (E-posta)","https://github.com/evocation01/portfolio","htpps://hakanispir.dev","2025-12-07 22:29:46.241766","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/homepage-UHqwKclZDaQDbLWLBOKJrkrl95a4cV.png","true"
+"14","document-translator-nlp-ocr-automation","AI Document Translator & OCR Tool","A powerful Python automation pipeline that translates PDF documents using Hugging Face's MarianMT and Tesseract OCR, generating a side-by-side comparison of original and translated text.","## Overview
+This tool is a comprehensive solution designed to automate the translation of PDF documents while preserving context. It bridges the gap between raw document processing and advanced AI translation by combining Optical Character Recognition (OCR) with Neural Machine Translation (NMT). Ideally suited for academic or professional use, it generates a reconstructed PDF that displays the original text alongside the translation for easy verification.
+
+## Key Features
+* **Hybrid Text Extraction:** Intelligent pipeline that extracts standard text via `PyMuPDF` and automatically falls back to `Tesseract OCR` for images with embedded text.
+* **State-of-the-Art Translation:** Leverages the `Helsinki-NLP/opus-mt-tc-big-en-tr` MarianMT model from Hugging Face for high-quality English-to-Turkish translations.
+* **Side-by-Side Layout:** Unique output format that places the source text and translated text adjacent to each other on the same page.
+* **Smart Optimization:** Features logic to skip previously processed files and automatically utilizes CUDA-enabled GPUs for accelerated inference.
+* **Robust Logging:** Detailed tracking of the translation process via `translation_log.txt` to monitor progress and catch errors.
+
+## Tech Stack
+* **Core Logic:** Python
+* **AI & ML:** PyTorch, Transformers (Hugging Face)
+* **PDF & Image Processing:** PyMuPDF (Fitz), FPDF, Pillow
+* **OCR Engine:** Tesseract
+* **Hardware Support:** CUDA (GPU Acceleration)","AI Destekli Doküman Çevirisi ve OCR Aracı","Hugging Face MarianMT ve Tesseract OCR kullanarak PDF belgelerini çeviren, orijinal ve çevrilmiş metni yan yana karşılaştırmalı olarak sunan güçlü bir Python otomasyon hattı.","## Genel Bakış
+Bu araç, bağlamı koruyarak PDF belgelerinin çevirisini otomatize etmek için tasarlanmış kapsamlı bir çözümdür. Optik Karakter Tanıma (OCR) ile Nöral Makine Çevirisini (NMT) birleştirerek ham belge işleme ile gelişmiş yapay zeka çevirisi arasındaki boşluğu doldurur. Akademik veya profesyonel kullanım için ideal olan bu araç, doğrulama kolaylığı sağlamak adına orijinal metni ve çeviriyi yan yana gösteren yeniden yapılandırılmış bir PDF üretir.
+
+## Temel Özellikler
+* **Hibrit Metin Çıkarma:** Standart metinleri `PyMuPDF` ile çıkaran, gömülü metin içeren görseller için ise otomatik olarak `Tesseract OCR` teknolojisine geçen akıllı işlem hattı.
+* **Son Teknoloji Çeviri:** Yüksek kaliteli İngilizce-Türkçe çeviriler için Hugging Face üzerindeki `Helsinki-NLP/opus-mt-tc-big-en-tr` MarianMT modelini kullanır.
+* **Yan Yana Düzen:** Kaynak metni ve çevrilmiş metni aynı sayfada bitişik olarak yerleştiren benzersiz çıktı formatı.
+* **Akıllı Optimizasyon:** Daha önce işlenmiş dosyaları atlama mantığına sahiptir ve hızlandırılmış çıkarım (inference) için CUDA destekli GPU'ları otomatik olarak kullanır.
+* **Kapsamlı Loglama:** İlerlemeyi izlemek ve hataları yakalamak için `translation_log.txt` üzerinden detaylı takip sağlar.
+
+## Teknoloji Yığını
+* **Çekirdek Mantık:** Python
+* **AI & ML:** PyTorch, Transformers (Hugging Face)
+* **PDF & Görüntü İşleme:** PyMuPDF (Fitz), FPDF, Pillow
+* **OCR Motoru:** Tesseract
+* **Donanım Desteği:** CUDA (GPU Hızlandırma)","https://github.com/evocation01/document-translator-nlp","","2025-12-09 11:01:06.994782","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/pdf-translation-tool-joPCSl3dJ20DWv7Rl2MsiDUClsKaKl.jpg","true"
+"15","supply-chain-optimization-linear-programming","Supply Chain Cost Minimization Model","A mathematical optimization project using Linear Programming (PuLP & SciPy) to minimize transportation costs across 19 plants while satisfying demand constraints.","## Overview
+This project addresses a classic Industrial Engineering problem: optimizing a supply chain network to minimize total transportation costs while meeting strict demand and capacity constraints. The model analyzes a network of 19 manufacturing plants supplying a single destination port, aiming to determine the optimal shipment quantities for each route.
+
+## Mathematical Modeling
+The problem is formulated as a **Linear Programming (LP)** model:
+* **Objective Function:** Minimize total transportation costs ($\sum Cost \times Shipment$).
+* **Constraints:**
+    * **Demand:** Total shipments must equal the port's demand (5,791 units).
+    * **Capacity:** Shipments from any plant cannot exceed its maximum production capacity.
+    * **Non-Negativity:** Shipment quantities cannot be negative.
+
+## Tech Stack & Methodology
+* **Optimization Libraries:** Solved using both `PuLP` and `scipy.optimize` in Python.
+* **Validation:** Results were cross-verified against **LINGO** and **SymPy** to ensure accuracy.
+* **Analysis:** Conducted sensitivity analysis to determine how variations in fuel costs and plant capacities impact the optimal solution.
+* **Visualization:** Used `Matplotlib` to visualize the sensitivity analysis results.
+
+## Key Results
+The model successfully identified an optimal allocation plan yielding a minimized total cost of **23,146.71**. The sensitivity analysis revealed that the solution is highly sensitive to transportation cost fluctuations but robust against minor demand variations.","Tedarik Zinciri Maliyet Optimizasyonu Modeli","19 fabrika ve 1 liman arasındaki taşıma maliyetlerini Doğrusal Programlama (PuLP & SciPy) kullanarak minimize eden matematiksel optimizasyon projesi.","## Genel Bakış
+Bu proje, klasik bir Endüstri Mühendisliği problemini ele almaktadır: katı talep ve kapasite kısıtlamalarını karşılarken toplam taşıma maliyetlerini en aza indirmek için bir tedarik zinciri ağını optimize etmek. Model, tek bir hedef limanı besleyen 19 üretim tesisinden oluşan bir ağı analiz ederek, her rota için en uygun sevkiyat miktarlarını belirlemeyi amaçlar.
+
+## Matematiksel Modelleme
+Problem, bir **Doğrusal Programlama (LP)** modeli olarak formüle edilmiştir:
+* **Amaç Fonksiyonu:** Toplam taşıma maliyetini minimize etmek ($\sum Maliyet \times Sevkiyat$).
+* **Kısıtlar:**
+    * **Talep:** Toplam sevkiyat, limanın talebini (5.791 birim) karşılamalıdır.
+    * **Kapasite:** Herhangi bir fabrikadan yapılan sevkiyat, o fabrikanın maksimum üretim kapasitesini aşamaz.
+    * **Negatif Olmama:** Sevkiyat miktarları negatif olamaz.
+
+## Teknoloji Yığını ve Yöntem
+* **Optimizasyon Kütüphaneleri:** Python'da hem `PuLP` hem de `scipy.optimize` kullanılarak çözüldü.
+* **Doğrulama:** Sonuçların doğruluğunu sağlamak için **LINGO** ve **SymPy** çıktıları ile çapraz doğrulama yapıldı.
+* **Analiz:** Yakıt maliyetleri ve fabrika kapasitelerindeki değişimlerin optimal çözümü nasıl etkilediğini belirlemek için duyarlılık analizi (sensitivity analysis) yapıldı.
+* **Görselleştirme:** Analiz sonuçlarını görselleştirmek için `Matplotlib` kullanıldı.
+
+## Temel Sonuçlar
+Model, **23.146,71** birimlik minimize edilmiş toplam maliyet sağlayan optimal bir dağıtım planı belirledi. Duyarlılık analizi, çözümün taşıma maliyeti dalgalanmalarına karşı oldukça hassas olduğunu, ancak küçük talep değişimlerine karşı dirençli (robust) olduğunu ortaya koydu.","https://github.com/evocation01/supply-chain-optimization/","","2025-12-09 11:24:17.288959","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/project-supply-chain-optimization-KECkOi2gRnQeeAKx1QQgmiOCrzePKV.jpg","false"
+"16","steel-plate-fault-detection-spc-machine-learning","Steel Plate Fault Detection & Quality Control","A hybrid industrial engineering project combining Statistical Process Control (SPC) for process monitoring and Deep Learning (PyTorch, ResNet-18) for automated fault classification.","## Overview
+This project applies advanced quality control methodologies to the steel manufacturing industry. Using the UCI Steel Plates Faults dataset, I conducted a comprehensive analysis to detect and classify seven distinct types of structural faults (e.g., Pastry, Z_Scratch, K_Scratch). The project bridges traditional Industrial Engineering methods with modern Artificial Intelligence.
+
+
+
+[Image of steel rolling manufacturing process flow]
+
+
+## Methodology
+
+### 1. Statistical Process Control (SPC)
+To monitor production stability, I implemented various control charts:
+* **Variable Charts:** X-bar and S-bar charts analyzed physical dimensions (thickness, luminosity), revealing that the current production process was statistically ""out of control"" and required variance reduction.
+* **Attribute Charts:** P-charts and C-charts tracked the frequency of specific defects.
+
+### 2. Machine Learning & Deep Learning
+I developed and compared multiple models to automate defect classification:
+* **Random Forest:** Achieved a baseline accuracy of **68.10%**.
+* **PyTorch Neural Network:** A custom Feed-Forward Neural Network. Through Batch Normalization, Dropout regularization, and hyperparameter tuning, accuracy was improved from an initial 40% to **88.24%**.
+* **Computer Vision (Transfer Learning):** Implemented a novel approach by converting numerical dataset features into heatmap images. This allowed for the finetuning of a pre-trained **ResNet-18** model, achieving **87.21%** accuracy and demonstrating the viability of vision-based inspection.
+
+## Tech Stack
+* **Analysis:** Python, Pandas, NumPy, Scipy
+* **Machine Learning:** PyTorch, Scikit-learn, Torchvision
+* **Visualization:** Matplotlib, Seaborn","Çelik Levha Hata Tespiti ve Kalite Kontrolü","Süreç izleme için İstatistiksel Süreç Kontrolü (SPC) ve otomatik hata sınıflandırması için Derin Öğrenmeyi (PyTorch, ResNet-18) birleştiren hibrit bir endüstri mühendisliği projesi.","## Genel Bakış
+Bu proje, gelişmiş kalite kontrol metodolojilerini çelik üretim endüstrisine uygular. UCI Çelik Levha Hataları veri setini kullanarak, yedi farklı yapısal hatayı (örn. Pastry, Z_Scratch, K_Scratch) tespit etmek ve sınıflandırmak için kapsamlı bir analiz yürüttüm. Proje, geleneksel Endüstri Mühendisliği yöntemleri ile modern Yapay Zekayı birleştirmektedir.
+
+## Metodoloji
+
+### 1. İstatistiksel Süreç Kontrolü (SPC)
+Üretim kararlılığını izlemek için çeşitli kontrol grafikleri uyguladım:
+* **Değişken Grafikleri:** X-bar ve S-bar grafikleri fiziksel boyutları (kalınlık, parlaklık) analiz etti ve mevcut üretim sürecinin istatistiksel olarak ""kontrol dışı"" olduğunu ve varyansın azaltılması gerektiğini ortaya koydu.
+* **Nitelik Grafikleri:** Belirli kusurların sıklığını izlemek için P-grafikleri ve C-grafikleri kullanıldı.
+
+### 2. Makine Öğrenmesi ve Derin Öğrenme
+Hata sınıflandırmasını otomatikleştirmek için birden fazla model geliştirdim ve karşılaştırdım:
+* **Random Forest:** **%68.10**'luk bir temel doğruluk oranı elde etti.
+* **PyTorch Sinir Ağı:** Özel bir İleri Beslemeli Sinir Ağı (Feed-Forward NN). Batch Normalization, Dropout regülarizasyonu ve hiperparametre optimizasyonu sayesinde doğruluk oranı başlangıçtaki %40 seviyesinden **%88.24**'e yükseltildi.
+* **Bilgisayarlı Göru (Transfer Learning):** Sayısal veri seti özelliklerini ısı haritası (heatmap) görsellerine dönüştürerek yenilikçi bir yaklaşım uyguladım. Bu yöntem, önceden eğitilmiş bir **ResNet-18** modelinin ince ayar (finetuning) yapılmasına olanak tanıdı ve **%87.21** doğruluk oranıyla görsel tabanlı denetimin uygulanabilirliğini kanıtladı.
+
+## Teknoloji Yığını
+* **Analiz:** Python, Pandas, NumPy, Scipy
+* **Makine Öğrenmesi:** PyTorch, Scikit-learn, Torchvision
+* **Görselleştirme:** Matplotlib, Seaborn","https://github.com/evocation01/supply-chain-logistics-optimizer/","","2025-12-09 11:27:51.591932","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/qm-project_1-5R0fuU5nRUacGHSAukBy8IaEoBTn8s.png","false"
+"17","classic-tetris-game-javascript-leaderboard","Classic Tetris with Leaderboard","A fully functional browser-based recreation of the classic Tetris game featuring real-time score tracking and a PHP-powered leaderboard system.","## Overview
+This project is a modern implementation of the arcade classic, Tetris, built using vanilla HTML, CSS, and JavaScript. Beyond the standard gameplay mechanics, this version integrates a backend component to manage a persistent ""Hall of Fame"" leaderboard, adding a competitive edge to the retro experience.
+
+## Key Features
+* **Core Gameplay:** Authentic tetromino physics, including rotation (Up Arrow) and directional movement (Left/Right/Down Arrows).
+* **Collision & Line Clearing:** Implemented robust logic for collision detection and automatic line clearing, ensuring a smooth and bug-free gaming loop.
+* **Leaderboard System:** Features a backend integration using **PHP** to read and write high scores to a server-side file (`scores.txt`), allowing players to save their legacy.
+* **Responsive UI:** Clean and simple interface that focuses on the gameplay area while displaying live stats.
+
+## Tech Stack
+* **Frontend:** HTML5, CSS3, JavaScript
+* **Backend:** PHP (for leaderboard API)
+* **Data Storage:** Flat-file storage (`scores.txt`)
+
+## Acknowledgments
+This project uses the `javascript-tetris` repository by jakesgordon as a structural blueprint, with significant updates and custom implementations added for the leaderboard functionality.","Lider Tablolu Klasik Tetris","Gerçek zamanlı skor takibi ve PHP destekli lider tablosu sistemine sahip, tarayıcı tabanlı, tam fonksiyonel bir klasik Tetris oyunu.","## Genel Bakış
+Bu proje, klasik atari oyunu Tetris'in saf HTML, CSS ve JavaScript kullanılarak oluşturulmuş modern bir uyarlamasıdır. Standart oyun mekaniğinin ötesinde, bu sürüm kalıcı bir ""Şöhretler Listesi"" (Hall of Fame) lider tablosunu yönetmek için bir backend bileşeni entegre eder ve retro deneyime rekabetçi bir boyut katar.
+
+## Temel Özellikler
+* **Çekirdek Oynanış:** Döndürme (Yukarı Ok) ve yönsel hareket (Sol/Sağ/Aşağı Oklar) dahil olmak üzere otantik tetromino fiziği.
+* **Çarpışma ve Satır Temizleme:** Çarpışma algılama ve otomatik satır temizleme için sağlam bir mantık uygulanarak sorunsuz ve hatasız bir oyun döngüsü sağlandı.
+* **Lider Tablosu Sistemi:** Yüksek skorları sunucu taraflı bir dosyaya (`scores.txt`) okuyup yazmak için **PHP** kullanan bir backend entegrasyonuna sahiptir.
+* **Duyarlı Arayüz:** Canlı istatistikleri görüntülerken oyun alanına odaklanan temiz ve basit bir arayüz.
+
+## Teknoloji Yığını
+* **Frontend:** HTML5, CSS3, JavaScript
+* **Backend:** PHP (lider tablosu API'si için)
+* **Veri Depolama:** Dosya tabanlı depolama (`scores.txt`)
+
+## Teşekkür
+Bu proje, yapısal bir taslak olarak jakesgordon'un `javascript-tetris` deposunu kullanmış, lider tablosu işlevselliği için önemli güncellemeler ve özel uygulamalar eklenmiştir.","https://github.com/evocation01/js-tetris-leaderboard","","2025-12-09 11:33:17.317098","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/project-tetris-gameplay-yE0lmROeXxt2Y8UNRniHnh8fP2BJIN.png","false"
+"18","interactive-genetic-algorithm-knapsack-solver-dash","Interactive Genetic Algorithm Knapsack Solver","A web-based educational tool using Python and Dash to visualize how evolutionary computation solves the classic Knapsack optimization problem.","## Overview
+This project is an interactive web application designed to solve the classic **Knapsack Problem** using a **Genetic Algorithm (GA)**. Built with Python and the Dash framework, it provides a dynamic and visual way to understand how bio-inspired heuristics can tackle complex optimization challenges.
+
+## The Problem
+The Knapsack Problem is a famous combinatorial optimization problem: given a set of items, each with a weight and a value, determine which items to include in a collection so that the total weight is less than or equal to a given limit and the total value is as large as possible.
+
+## How It Works: Genetic Algorithm
+The solution implements an evolutionary approach inspired by natural selection:
+1.  **Initialization:** Creates a random population of ""genomes"" (binary strings representing item selection).
+2.  **Fitness Evaluation:** Calculates the total value of the selected items (penalizing over-capacity solutions).
+3.  **Selection:** Uses tournament selection to pick the best ""parents.""
+4.  **Crossover & Mutation:** Combines parents to create offspring and introduces random mutations to maintain diversity.
+
+## Key Features
+* **Interactive Interface:** Users can input custom item values, weights, and capacity constraints via a web UI.
+* **Dynamic Visualization:** Uses **Plotly** to generate real-time graphs showing how the ""fitness"" (solution quality) improves over generations.
+* **Detailed Analytics:** Displays the best solution found, total value, total weight, and specific items selected.
+
+## Tech Stack
+* **Core Logic:** Python (NumPy, Pandas)
+* **Web Framework:** Dash (by Plotly)
+* **Visualization:** Plotly
+* **Testing:** Unittest","Etkileşimli Genetik Algoritma Knapsack Çözücü","Evrimsel hesaplamanın klasik Sırt Çantası optimizasyon problemini nasıl çözdüğünü görselleştirmek için Python ve Dash kullanan web tabanlı bir eğitim aracı.","## Genel Bakış
+Bu proje, klasik **Sırt Çantası Problemini (Knapsack Problem)** bir **Genetik Algoritma (GA)** kullanarak çözmek için tasarlanmış etkileşimli bir web uygulamasıdır. Python ve Dash çatısı ile geliştirilen bu araç, biyo-ilhamlı sezgisel yöntemlerin (heuristics) karmaşık optimizasyon zorluklarını nasıl ele aldığını anlamak için dinamik ve görsel bir yol sunar.
+
+## Problem
+Sırt Çantası Problemi, ünlü bir kombinatoryal optimizasyon problemidir: Belirli bir ağırlığa ve değere sahip bir ürün kümesi verildiğinde, toplam ağırlığın belirli bir sınırı aşmadığı ve toplam değerin mümkün olduğunca büyük olduğu bir koleksiyonu belirlemeyi amaçlar.
+
+## Nasıl Çalışır: Genetik Algoritma
+Çözüm, doğal seçilimden esinlenen evrimsel bir yaklaşım uygular:
+1.  **Başlatma (Initialization):** Rastgele ""genomlardan"" (öğe seçimini temsil eden ikili diziler) oluşan bir popülasyon oluşturulur.
+2.  **Uygunluk Değerlendirmesi (Fitness Evaluation):** Seçilen öğelerin toplam değerini hesaplar (kapasite aşımı olan çözümleri cezalandırır).
+3.  **Seçim (Selection):** En iyi ""ebeveynleri"" seçmek için turnuva seçimi yöntemini kullanır.
+4.  **Çaprazlama ve Mutasyon:** Ebeveynleri birleştirerek yavru (offspring) oluşturur ve çeşitliliği korumak için rastgele mutasyonlar ekler.
+
+## Temel Özellikler
+* **Etkileşimli Arayüz:** Kullanıcılar, web arayüzü üzerinden özel ürün değerleri, ağırlıkları ve kapasite sınırlarını girebilirler.
+* **Dinamik Görselleştirme:** ""Uygunluk"" (çözüm kalitesi) değerinin nesiller boyunca nasıl geliştiğini gösteren gerçek zamanlı grafikler oluşturmak için **Plotly** kullanır.
+* **Detaylı Analitik:** Bulunan en iyi çözümü, toplam değeri, toplam ağırlığı ve seçilen belirli öğeleri görüntüler.
+
+## Teknoloji Yığını
+* **Çekirdek Mantık:** Python (NumPy, Pandas)
+* **Web Çatısı:** Dash (Plotly tarafından)
+* **Görselleştirme:** Plotly
+* **Test:** Unittest","https://github.com/evocation01/interactive-ga-knapsack-solver","","2025-12-11 10:59:51.949717","https://fbtruh896ye6fyjd.public.blob.vercel-storage.com/thumbnail-ga-knapsack-solver-rYnHCssv2kLr3GP74KhVhnuWgAbCuu.jpg","false"
