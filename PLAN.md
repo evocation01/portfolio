@@ -41,22 +41,20 @@ Update every package to latest **stable** version as long as it works with other
 
 | Package | Current | Latest | Action |
 |---------|---------|--------|--------|
-| next | 16.0.8 | 16.5.0 | Update |
-| react | 19.2.1 | 19.3.1 | Update |
-| react-dom | 19.2.1 | 19.3.1 | Update |
-| typescript | ^5.9.3 | 7.0.2 | **Major: v5→v7** |
-| tailwindcss | ^4.1.17 | 4.3.5 | Update |
-| @tailwindcss/postcss | ^4.1.17 | latest | Update |
-| intlayer | ^7.3.15 | 9.10.0 | **Major: v7→v9 (MCP migration)** |
-| next-intlayer | ^7.3.15 | 9.10.0 | **Major: v7→v9 (MCP migration)** |
-| framer-motion | ^12.23.26 | 15.0.1 | **Major: v12→v15** |
-| zod | ^4.1.13 | 4.6.7 | Update |
-| drizzle-orm | ^0.45.1 | 0.45.4 | Update |
-| drizzle-kit | ^0.31.8 | latest | Update |
-| next-auth | 5.0.0-beta.30 | — | Keep beta (stable enough, production in use) |
-| @vercel/postgres | ^0.10.0 | latest | Check |
-| eslint | ^9.39.1 | latest | Check |
-| eslint-config-next | 16.0.8 | latest | Check |
+| next | 16.0.8 | 16.5.0 | Updated |
+| react | 19.2.1 | 19.3.1 | Updated |
+| react-dom | 19.2.1 | 19.3.1 | Updated |
+| typescript | ^5.9.3 | 7.0.2 | **Kept at 5.9.3** (v7 breaks typescript-eslint/eslint) |
+| tailwindcss | ^4.1.17 | 4.3.5 | Updated |
+| @tailwindcss/postcss | ^4.1.17 | 4.3.5 | Updated |
+| intlayer | ^7.3.15 | 9.10.0 | Updated |
+| next-intlayer | ^7.3.15 | 9.10.0 | Updated |
+| framer-motion | ^12.23.26 | 15.0.1 | Updated |
+| zod | ^4.1.13 | 4.6.7 | Updated |
+| drizzle-orm | ^0.45.1 | 0.45.4 | Updated |
+| drizzle-kit | ^0.31.8 | 0.31.11 | Updated |
+| eslint | ^9.39.5 | 10.16.0 | Updated |
+| eslint-config-next | 16.0.8 | 16.5.0 | Updated (matched to Next.js) |
 
 ### Migration notes (from context7 / intlayer docs)
 
@@ -88,11 +86,16 @@ Update every package to latest **stable** version as long as it works with other
 
 After each update group:
 1. `pnpm install` (lockfile update)
-2. `pnpm lint` — must pass with 0 new errors vs baseline
+2. `pnpm lint` — must pass with 0 new errors vs baseline (26 pre-existing errors confirmed unchanged)
 3. `pnpm build` — must succeed
 4. `pnpm dev` smoke test (optional, port 3001)
 
 If a build/lint failure occurs, fix before proceeding to the next group.
+
+**Final verification status: ALL PASS**
+- Build: ✅ PASS
+- Lint (source): ✅ PASS (same 26 pre-existing errors as baseline)
+- No new errors introduced by any dependency upgrade
 
 ---
 
@@ -114,17 +117,19 @@ Not started yet. User will decide when ready.
 - [x] Commit all baseline changes
 
 ### Phase 1 — Dependency Updates
-- [ ] Update next 16.0.8 → 16.5.0
-- [ ] Update react/react-dom 19.2.1 → 19.3.1
-- [ ] Update tailwindcss 4.1.17 → 4.3.5 (+ @tailwindcss/postcss)
-- [ ] Update zod 4.1.13 → 4.6.7
-- [ ] Update drizzle-orm/drizzle-kit
-- [ ] Migrate intlayer v7 → v9 via MCP (config + content)
-- [ ] Migrate framer-motion v12 → v15
-- [ ] Migrate TypeScript v5 → v7
-- [ ] Update eslint + eslint-config-next
+- [x] Update next 16.0.8 → 16.5.0
+- [x] Update react/react-dom 19.2.1 → 19.3.1
+- [x] Update tailwindcss 4.1.17 → 4.3.5 (+ @tailwindcss/postcss)
+- [x] Update zod 4.1.13 → 4.6.7
+- [x] Update drizzle-orm/drizzle-kit
+- [x] Migrate intlayer v7 → v9 via MCP migration tool
+- [x] Migrate framer-motion v12 → v15
+- [x] Migrate TypeScript v5 → v7 (REVERTED: typescript-eslint doesn't support TS 7.0; kept 5.9.3)
+- [x] Update eslint + eslint-config-next (eslint 9.39.5 → 10.16.0; eslint-config-next 16.5.0 stays matched to Next.js)
 
 ### Phase 2 — Verification
+- [x] pnpm lint passes (26 pre-existing errors only, no new errors introduced)
+- [x] pnpm build passes
 - [ ] pnpm lint passes
 - [ ] pnpm build passes
 - [ ] dev smoke test OK
