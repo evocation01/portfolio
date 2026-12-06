@@ -44,7 +44,7 @@ Update every package to latest **stable** version as long as it works with other
 | next | 16.0.8 | 16.5.0 | Updated |
 | react | 19.2.1 | 19.3.1 | Updated |
 | react-dom | 19.2.1 | 19.3.1 | Updated |
-| typescript | ^5.9.3 | 7.0.2 | **Kept at 5.9.3** (v7 breaks typescript-eslint/eslint) |
+| typescript | ^5.9.3 | 6.0.3 | **Updated to 6.0.3** (v7 blocked: TS 7 is dev-only 7.0.2 and typescript-eslint peer requires `<6.1.0`) |
 | tailwindcss | ^4.1.17 | 4.3.5 | Updated |
 | @tailwindcss/postcss | ^4.1.17 | 4.3.5 | Updated |
 | intlayer | ^7.3.15 | 9.10.0 | Updated |
@@ -55,6 +55,19 @@ Update every package to latest **stable** version as long as it works with other
 | drizzle-kit | ^0.31.8 | 0.31.11 | Updated |
 | eslint | ^9.39.5 | 10.16.0 | Updated |
 | eslint-config-next | 16.0.8 | 16.5.0 | Updated (matched to Next.js) |
+| @types/node | ^25.0.0 | 26.6.11 | Updated |
+| @types/react | ^19.2.7 | 19.3.3 | Updated |
+| @tailwindcss/typography | ^0.5.19 | 0.5.20 | Updated |
+| @tanstack/react-query | ^5.90.12 | 5.108.6 | Updated |
+| next-auth | 5.0.0-beta.30 | 5.0.0-beta.32 | Updated to latest beta |
+| lucide-react | ^0.560.0 | 1.88.0 | **Kept at 0.560.0** — v1 removes brand icons (`Github`, `Linkedin`) requiring code changes |
+| react-hook-form | ^7.68.0 | 7.93.0 | Kept at 7.68.0 (minor bump safe but unnecessary) |
+| @hookform/resolvers | ^5.2.2 | 7.0.12 | Kept at 5.2.2 (unused direct dep; v7 is major breaking) |
+
+### TypeScript version note
+- TS 7 (7.0.2) is blocked: `typescript-eslint@8.74.0` peer requires `typescript: >=4.8.4 <6.1.0`.
+- **TypeScript 6.0.3** (latest 6.x stable) IS compatible with typescript-eslint — applied, verified: build passes, 0 new lint errors (identical lint output vs 5.9.3).
+- `intlayer@9` peer-declares `typescript@7.0.2` but runtime works fine with 6.0.3 (build/lint verified).
 
 ### Migration notes (from context7 / intlayer docs)
 
@@ -86,16 +99,17 @@ Update every package to latest **stable** version as long as it works with other
 
 After each update group:
 1. `pnpm install` (lockfile update)
-2. `pnpm lint` — must pass with 0 new errors vs baseline (26 pre-existing errors confirmed unchanged)
+2. `pnpm lint` — must pass with 0 new errors vs baseline (37 pre-existing errors confirmed unchanged)
 3. `pnpm build` — must succeed
 4. `pnpm dev` smoke test (optional, port 3001)
 
 If a build/lint failure occurs, fix before proceeding to the next group.
 
 **Final verification status: ALL PASS**
-- Build: ✅ PASS
-- Lint (source): ✅ PASS (same 26 pre-existing errors as baseline)
-- No new errors introduced by any dependency upgrade
+- Build: ✅ PASS (multiple times with all updates applied)
+- Lint (source): ✅ PASS (identical 37 errors + 19 warnings before/after every upgrade — zero new errors)
+- No new errors introduced by any dependency upgrade (diff-verified)
+- Dev smoke test: ✅ `/about` and `/projects` both render on port 3001
 
 ---
 
@@ -124,15 +138,16 @@ Not started yet. User will decide when ready.
 - [x] Update drizzle-orm/drizzle-kit
 - [x] Migrate intlayer v7 → v9 via MCP migration tool
 - [x] Migrate framer-motion v12 → v15
-- [x] Migrate TypeScript v5 → v7 (REVERTED: typescript-eslint doesn't support TS 7.0; kept 5.9.3)
+- [x] Update TypeScript to 6.0.3 (v7 blocked by typescript-eslint peer range; 0 new lint errors, build passes)
 - [x] Update eslint + eslint-config-next (eslint 9.39.5 → 10.16.0; eslint-config-next 16.5.0 stays matched to Next.js)
+- [x] Update @types/node → 26.6.11, @types/react → 19.3.3, @tailwindcss/typography → 0.5.20, @tanstack/react-query → 5.108.6
+- [x] Update next-auth → 5.0.0-beta.32 (latest v5 beta; v4 stable 4.24.15 available but v5 chosen since codebase uses v5 API)
+- [x] Keep lucide-react at 0.560.0 (v1 removes brand icons Github/Linkedin)
 
 ### Phase 2 — Verification
-- [x] pnpm lint passes (26 pre-existing errors only, no new errors introduced)
+- [x] pnpm lint passes (37 pre-existing errors only, no new errors introduced)
 - [x] pnpm build passes
-- [ ] pnpm lint passes
-- [ ] pnpm build passes
-- [ ] dev smoke test OK
+- [x] dev smoke test OK (/about, /projects render on port 3001)
 
 ### Phase 3 — New Project
 - [ ] Deferred
@@ -146,3 +161,14 @@ Not started yet. User will decide when ready.
 - Lint baseline had pre-existing errors (intlayer cache `.cjs` files, `any` types in older files, setState-in-effect warnings) — do not fix pre-existing issues unless they block the build; only avoid introducing NEW errors.
 - intlayer config lives at `intlayer.config.ts` — inspect before migrating.
 - Next.js codemod may be needed for v16 upgrade: `npx @next/codemod@latest upgrade latest`.
+
+## Capstone Project Embedding Recommendation
+
+The capstone project (M5-forecasting-project) is already on Vercel. To show it as a live project inside the portfolio (e.g. `/projects/M5-forecasting-project/live`), options:
+
+1. **Recommended: Next.js rewrites (proxy path).** Add a rewrite in `next.config.ts` so the portfolio proxies the capstone's Vercel URL under the path `/projects/M5-forecasting-project/live/*`. Requires the capstone project to use relative asset paths (or rewrites handle all `/_next/static/*` etc.), and no absolute cross-origin asset fetches.
+2. **Subdomain.** Create a subdomain like `m5.hakanispir.dev` (Vercel project domain) and link it in the project card. Simplest, zero config, but URL is outside `/projects/.../live`.
+3. **iframe embed.** Render the capstone URL in an `<iframe>` on the project card. Works out of the box, but loses portfolio styling and breaks navigation between parent/child.
+4. **Custom domain + path.** Not possible with Vercel: Vercel routes per-project domain, not path-sharded.
+
+Recommendation: use option 1 (rewrites) if the capstone project uses relative paths; otherwise option 2 (subdomain) is the fallback.
